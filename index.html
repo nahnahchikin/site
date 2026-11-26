@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAH NAH CHIKIN (나나치킨) | Fast. Fresh. Crisp. — Singapore</title>
+  <!-- Google Fonts: Fredoka (Chunky Comic Bubble), Bangers (Action Bursts), Plus Jakarta Sans (Clean Body), Noto Sans KR (Hangul) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@600;700&family=Noto+Sans+KR:wght@700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: '#0052CC',
+            cobaltDark: '#003D99',
+            volcano: '#FF5500',
+            volcanoDark: '#D94600',
+            popYellow: '#FFD200',
+            ink: '#1A1A1A',
+            creamPaper: '#FFFDF5',
+            buldak: '#D82300',
+          },
+          fontFamily: {
+            comic: ['Fredoka', 'cursive', 'sans-serif'],
+            burst: ['Bangers', 'cursive', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            kr: ['Noto Sans KR', 'sans-serif'],
+          },
+          boxShadow: {
+            comic: '6px 6px 0px #1A1A1A',
+            'comic-sm': '4px 4px 0px #1A1A1A',
+            'comic-lg': '10px 10px 0px #1A1A1A',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFDF5;
+      color: #1A1A1A;
+      overflow-x: hidden;
+    }
+
+    /* Halftone Dot Patterns */
+    .halftone-blue {
+      background-color: #0052CC;
+      background-image: radial-gradient(#FF5500 2px, transparent 2.5px);
+      background-size: 16px 16px;
+    }
+
+    .halftone-blue-subtle {
+      background-color: #0052CC;
+      background-image: radial-gradient(rgba(255, 210, 0, 0.24) 2px, transparent 2.5px);
+      background-size: 14px 14px;
+    }
+
+    .halftone-orange {
+      background-color: #FF5500;
+      background-image: radial-gradient(rgba(255, 210, 0, 0.34) 2px, transparent 2.5px);
+      background-size: 14px 14px;
+    }
+
+    .halftone-yellow {
+      background-color: #FFD200;
+      background-image: radial-gradient(rgba(255, 85, 0, 0.26) 2px, transparent 2.5px);
+      background-size: 14px 14px;
+    }
+
+    .halftone-cream {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(rgba(0, 82, 204, 0.12) 1.5px, transparent 2px);
+      background-size: 16px 16px;
+    }
+
+    /* Chunky Bubble Comic Typography */
+    .logo-bubble {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #FFD200;
+      -webkit-text-stroke: 2px #1A1A1A;
+      text-shadow: 3px 3px 0px #1A1A1A, 5px 5px 0px #0052CC;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title-bubble {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(180deg, #FFD200 20%, #FF5500 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(3px 3px 0px #1A1A1A) drop-shadow(6px 6px 0px #002966);
+      -webkit-text-stroke: 2.5px #1A1A1A;
+    }
+
+    .section-comic-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      -webkit-text-stroke: 1.5px #1A1A1A;
+      text-shadow: 4px 4px 0px #1A1A1A;
+    }
+
+    /* Comic Borders, Cards & Tactile Buttons */
+    .border-3 {
+      border-width: 3px;
+    }
+
+    .comic-btn {
+      border: 3.5px solid #1A1A1A;
+      box-shadow: 5px 5px 0px #1A1A1A;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    .comic-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #1A1A1A;
+    }
+
+    .comic-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #1A1A1A;
+    }
+
+    .comic-card {
+      border: 3.5px solid #1A1A1A;
+      box-shadow: 6px 6px 0px #1A1A1A;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .comic-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 9px 9px 0px #1A1A1A;
+    }
+
+    /* Speech Bubble Positioned Clearly Outside & to the Upper-Right of Captain Cluck */
+    .beak-speech-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 3.5px solid #1A1A1A;
+      box-shadow: 5px 5px 0px #1A1A1A;
+    }
+
+    /* Directional Comic Tail Pointing Left/Down-Left Toward Captain Cluck's Beak */
+    .beak-speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: -18px;
+      border-width: 10px 18px 6px 0;
+      border-style: solid;
+      border-color: transparent #1A1A1A transparent transparent;
+    }
+
+    .beak-speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      left: -12px;
+      border-width: 7px 13px 4px 0;
+      border-style: solid;
+      border-color: transparent #FFFFFF transparent transparent;
+      z-index: 1;
+    }
+
+    .beak-speech-bubble.shocked-bubble {
+      background: #FFD200;
+    }
+
+    .beak-speech-bubble.shocked-bubble::before {
+      border-color: transparent #FFD200 transparent transparent;
+    }
+
+    /* Mascot Animations */
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @keyframes shockJolt {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.1) rotate(-4deg); }
+      45% { transform: scale(1.06) rotate(4deg); }
+      70% { transform: scale(1.08) rotate(-2deg); }
+      100% { transform: scale(1.04) rotate(0deg); }
+    }
+
+    .mascot-float {
+      animation: floatBounce 3.2s ease-in-out infinite;
+    }
+
+    .mascot-shocked {
+      animation: shockJolt 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF5;
+      border-left: 2px solid #1A1A1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF5500;
+      border: 2px solid #1A1A1A;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="halftone-cream selection:bg-popYellow selection:text-ink">
+
+  <!-- ========================================================= -->
+  <!-- 1. STICKY POP-COMIC NAVIGATION BAR                        -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cobalt border-b-4 border-ink shadow-comic-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+      <!-- Brand Logo Lockup -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="bg-popYellow border-3 border-ink rounded-2xl px-3 py-1 shadow-comic-sm transform -rotate-2 group-hover:rotate-0 transition-transform">
+          <span class="font-comic font-bold text-xl sm:text-2xl text-volcano tracking-tight" style="-webkit-text-stroke: 1px #1A1A1A;">NAH NAH</span>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="logo-bubble text-2xl sm:text-3xl">CHIKIN</span>
+          <span class="font-kr font-black text-xs sm:text-sm text-white tracking-wider bg-ink px-1.5 py-0.5 rounded mt-0.5 w-fit">(나나치킨)</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 font-extrabold text-white text-sm uppercase tracking-wide">
+        <a href="#menu" class="hover:text-popYellow transition-colors py-2">Menu</a>
+        <a href="#sauces" class="hover:text-popYellow transition-colors py-2">8 Signature Flavors</a>
+        <a href="#story" class="hover:text-popYellow transition-colors py-2">Our Story</a>
+        <a href="#outlet" class="hover:text-popYellow transition-colors py-2">Mapex #B1-01</a>
+      </nav>
+
+      <!-- Crunch Bag Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="open-bag-btn"
+          onclick="toggleBagDrawer(true)"
+          class="comic-btn bg-volcano hover:bg-volcanoDark text-white font-comic font-bold text-base sm:text-lg px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 cursor-pointer"
+          aria-label="Open Crunch Bag"
+        >
+          <span class="text-xl leading-none">🍗</span>
+          <span class="hidden sm:inline">CRUNCH BAG</span>
+          <span class="sm:hidden">BAG</span>
+          <span id="nav-bag-count" class="bg-popYellow text-ink font-sans font-extrabold text-xs sm:text-sm px-2.5 py-0.5 rounded-full border-2 border-ink">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileNav()"
+          class="md:hidden comic-btn bg-popYellow text-ink p-2.5 rounded-xl font-bold"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-nav" class="hidden md:hidden bg-popYellow border-t-4 border-ink px-4 py-3 space-y-2 font-extrabold text-ink uppercase text-sm">
+      <a href="#menu" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white border-2 border-transparent hover:border-ink">🍗 Build Your Crunch Menu</a>
+      <a href="#sauces" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white border-2 border-transparent hover:border-ink">🔥 8 Signature Flavors</a>
+      <a href="#story" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white border-2 border-transparent hover:border-ink">💥 Humidity-Proof Crunch</a>
+      <a href="#outlet" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white border-2 border-transparent hover:border-ink">📍 Mapex #B1-01 &amp; Socials</a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 2. HERO SECTION ('CRUNCH ZONE!' + CAPTAIN CLUCK)          -->
+  <!-- ========================================================= -->
+  <section id="top" class="relative halftone-blue-subtle border-b-4 border-ink overflow-hidden">
+    <!-- Decorative Comic Halftone Corner Splashes -->
+    <div class="absolute -top-12 -left-12 w-56 h-56 rounded-full halftone-orange opacity-85 border-4 border-ink pointer-events-none"></div>
+    <div class="absolute -bottom-16 -right-12 w-72 h-72 rounded-full halftone-orange opacity-85 border-4 border-ink pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+          <!-- Top Comic Pill Badges -->
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span class="bg-popYellow text-ink font-burst text-xl sm:text-2xl tracking-wider px-4 py-1 rounded-xl border-3 border-ink shadow-comic-sm transform -rotate-2">
+              💥 CRUNCH ZONE!
+            </span>
+            <span class="bg-white text-cobalt font-extrabold text-xs sm:text-sm uppercase tracking-wider px-3.5 py-1.5 rounded-full border-3 border-ink shadow-comic-sm">
+              🇸🇬 Mapex #B1-01 • Sun–Fri: 11:30 AM – 4:00 PM
+            </span>
+          </div>
+
+          <!-- Main Headline -->
+          <div>
+            <h1 class="hero-title-bubble text-5xl sm:text-7xl lg:text-8xl leading-[0.95] uppercase tracking-tight">
+              NAH NAH<br />CHIKIN
+            </h1>
+            <div class="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <span class="font-kr font-black text-2xl sm:text-3xl text-popYellow bg-ink px-4 py-1 rounded-2xl border-3 border-white shadow-comic-sm">
+                나나치킨
+              </span>
+              <span class="font-burst text-2xl sm:text-3xl text-white tracking-widest bg-volcano px-4 py-1 rounded-2xl border-3 border-ink shadow-comic-sm transform rotate-1">
+                FAST. FRESH. CRISP.
+              </span>
+            </div>
+          </div>
+
+          <!-- Subheadline -->
+          <p class="text-white font-semibold text-base sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed bg-cobaltDark/90 p-4 sm:p-5 rounded-2xl border-3 border-ink shadow-comic-sm">
+            Double-fried Korean street crunch engineered to stay shatteringly crisp in Singapore’s tropical humidity. Pack your Crunch Bag with boneless walking cups, crispy tofu bites, classic wings, and signature sides—then share on social media to unlock a Secret Launch Treat!
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#menu"
+              class="comic-btn w-full sm:w-auto bg-popYellow hover:bg-yellow-300 text-ink font-comic font-bold text-xl sm:text-2xl px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 uppercase"
+            >
+              <span>BUILD CRUNCH BAG &amp; UNLOCK SECRET PERK</span>
+              <span class="text-2xl">🎟️</span>
+            </a>
+            <a
+              href="#sauces"
+              class="comic-btn w-full sm:w-auto bg-volcano hover:bg-volcanoDark text-white font-comic font-bold text-xl sm:text-2xl px-7 py-4 rounded-2xl flex items-center justify-center gap-2 uppercase"
+            >
+              <span>8 SIGNATURE FLAVORS</span>
+              <span>🔥</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Mascot Column: Interactive Captain Cluck Custom Inline SVG -->
+        <div class="lg:col-span-5 relative flex flex-col items-center justify-center pt-10 sm:pt-12">
+          <!-- Jagged BOOM / WHOA Burst Badge -->
+          <div class="absolute top-0 left-0 sm:left-2 z-20 transform -rotate-12 pointer-events-none">
+            <div class="relative flex items-center justify-center">
+              <svg class="w-24 h-20 sm:w-28 sm:h-24 drop-shadow-[4px_4px_0px_#1A1A1A]" viewBox="0 0 160 130">
+                <polygon points="80,4 100,26 135,12 128,44 156,58 130,78 148,108 112,102 98,126 76,104 44,124 46,94 10,98 30,70 6,46 42,40 42,10 68,26" fill="#FF5500" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+              </svg>
+              <span id="boom-burst-label" class="absolute font-burst text-popYellow text-xl sm:text-2xl tracking-wider" style="-webkit-text-stroke: 1.5px #1A1A1A;">BOOM!</span>
+            </div>
+          </div>
+
+          <!-- Interactive Mascot Wrapper with Speech Bubble Positioned Outside to the Upper-Right -->
+          <div
+            id="captain-cluck-trigger"
+            onclick="triggerCaptainCluckNah()"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCaptainCluckNah();}"
+            title="Click Captain Cluck!"
+            class="mascot-float w-full max-w-[360px] sm:max-w-[400px] relative z-10 cursor-pointer select-none flex flex-col items-end"
+          >
+            <!-- Speech Bubble Positioned Outside Captain Cluck's Head/Cap Silhouette -->
+            <div
+              id="mascot-speech-bubble"
+              class="beak-speech-bubble relative sm:absolute sm:-top-8 sm:-right-4 xl:-right-8 z-30 rounded-2xl px-3.5 py-2 mb-2 sm:mb-0 mr-1 sm:mr-0 transform rotate-2 transition-all duration-150 whitespace-nowrap"
+            >
+              <p id="mascot-speech-title" class="font-comic font-bold text-base sm:text-xl text-ink leading-none">
+                “Nah! Take this!”
+              </p>
+              <p id="mascot-speech-sub" class="font-extrabold text-[10px] sm:text-[11px] text-volcano uppercase tracking-wider mt-1">
+                Click Captain Cluck! 👆
+              </p>
+            </div>
+
+            <!-- Custom Detailed Inline SVG: Captain Cluck -->
+            <svg viewBox="0 0 430 475" class="w-full h-auto drop-shadow-[8px_10px_0px_#1A1A1A]" role="img" aria-label="Captain Cluck Mascot wearing backward blue snapback cap, holding branded cup, pointing forward, and wearing custom three-toed orange sneakers">
+              <!-- Ground Shadow Oval -->
+              <ellipse cx="215" cy="446" rx="130" ry="18" fill="#002966" stroke="#1A1A1A" stroke-width="4" />
+
+              <!-- Speed Lines around Mascot -->
+              <line x1="28" y1="165" x2="62" y2="176" stroke="#FFD200" stroke-width="6" stroke-linecap="round" />
+              <line x1="18" y1="195" x2="56" y2="197" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+              <line x1="365" y1="150" x2="398" y2="138" stroke="#FFD200" stroke-width="6" stroke-linecap="round" />
+              <line x1="370" y1="182" x2="404" y2="182" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Comic Shock Lines & Sweat Drop (Revealed when clicked!) -->
+              <g id="shock-effects-group" class="hidden">
+                <line x1="115" y1="88" x2="86" y2="66" stroke="#FFD200" stroke-width="7" stroke-linecap="round" />
+                <line x1="102" y1="124" x2="70" y2="118" stroke="#FF5500" stroke-width="6.5" stroke-linecap="round" />
+                <line x1="312" y1="86" x2="342" y2="64" stroke="#FFD200" stroke-width="7" stroke-linecap="round" />
+                <line x1="322" y1="122" x2="354" y2="116" stroke="#FF5500" stroke-width="6.5" stroke-linecap="round" />
+                <!-- Comic Blue Sweat Drop -->
+                <path d="M296 128 C296 128, 310 148, 310 158 C310 166, 303 172, 296 172 C289 172, 282 166, 282 158 C282 148, 296 128, 296 128 Z" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4.5" stroke-linejoin="round" />
+                <circle cx="292" cy="155" r="2.5" fill="#FFFFFF" />
+              </g>
+
+              <!-- Chicken Legs (Orange) -->
+              <rect x="168" y="346" width="22" height="46" rx="8" fill="#FF9900" stroke="#1A1A1A" stroke-width="6" />
+              <rect x="236" y="346" width="22" height="46" rx="8" fill="#FF9900" stroke="#1A1A1A" stroke-width="6" />
+
+              <!-- LEFT CUSTOM THREE-TOED AVIAN-CONTOURED ORANGE SNEAKER -->
+              <g id="left-avian-sneaker">
+                <!-- Rear Heel Spur Contour -->
+                <path d="M138 408 C124 406, 122 420, 136 424" fill="#FF5500" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+                <!-- Main Sneaker Upper Body -->
+                <path d="M148 390 L200 390 L210 414 L140 418 Z" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Three Distinct Rounded Front Toe-Boxes Fanned Outward -->
+                <!-- Outer Left Toe -->
+                <path d="M156 410 C138 422, 118 440, 108 434 C98 426, 112 410, 140 408" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Center Long Avian Toe -->
+                <path d="M172 410 C172 426, 160 448, 144 444 C130 440, 138 420, 154 410" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Inner Right Toe -->
+                <path d="M188 410 C204 422, 202 440, 188 440 C176 440, 170 424, 172 410" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Three-Pronged White Rubber Outsole Hugging Foot Curve -->
+                <path d="M105 430 C108 442, 124 443, 134 438 C140 449, 160 450, 169 438 C176 444, 194 444, 199 432" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+                <!-- Crisp White Sneaker Laces -->
+                <line x1="160" y1="397" x2="184" y2="397" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="156" y1="405" x2="188" y2="405" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <!-- RIGHT CUSTOM THREE-TOED AVIAN-CONTOURED ORANGE SNEAKER -->
+              <g id="right-avian-sneaker">
+                <!-- Rear Heel Spur Contour -->
+                <path d="M290 408 C304 406, 306 420, 292 424" fill="#FF5500" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+                <!-- Main Sneaker Upper Body -->
+                <path d="M228 390 L280 390 L288 418 L218 414 Z" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Three Distinct Rounded Front Toe-Boxes Fanned Outward -->
+                <!-- Inner Left Toe -->
+                <path d="M240 410 C224 422, 226 440, 240 440 C252 440, 258 424, 256 410" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Center Long Avian Toe -->
+                <path d="M256 410 C256 426, 268 448, 284 444 C298 440, 290 420, 274 410" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Outer Right Toe -->
+                <path d="M272 410 C288 422, 308 440, 318 434 C328 426, 314 410, 286 408" fill="#FF5500" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Three-Pronged White Rubber Outsole Hugging Foot Curve -->
+                <path d="M227 432 C232 444, 250 444, 257 438 C266 450, 286 449, 292 438 C302 443, 318 442, 321 430" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+                <!-- Crisp White Sneaker Laces -->
+                <line x1="244" y1="397" x2="268" y2="397" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="240" y1="405" x2="272" y2="405" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Tail Feathers -->
+              <path d="M126 292 C96 286, 86 266, 108 262 C94 250, 106 234, 126 246" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5.5" stroke-linejoin="round" />
+
+              <!-- Plump White Rooster Body & Head Silhouette -->
+              <path d="M150 118 C150 64, 274 64, 274 118 L288 218 C314 246, 320 314, 290 348 C264 374, 160 374, 134 348 C104 314, 110 246, 136 218 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6.5" stroke-linejoin="round" />
+
+              <!-- Scalloped Neck Feather Ruff -->
+              <path d="M134 214 Q154 238 174 216 Q194 242 214 218 Q234 242 254 216 Q274 238 290 214" fill="none" stroke="#1A1A1A" stroke-width="5.5" stroke-linecap="round" />
+
+              <!-- Chest Brand Badge Print -->
+              <g transform="translate(212, 296) rotate(-4)">
+                <rect x="-64" y="-26" width="128" height="52" rx="14" fill="#0052CC" stroke="#1A1A1A" stroke-width="4.5" />
+                <text x="0" y="-3" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#FFD200" stroke="#1A1A1A" stroke-width="1">NAH NAH</text>
+                <text x="0" y="17" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#FF5500" stroke="#1A1A1A" stroke-width="1">CHIKIN</text>
+              </g>
+
+              <!-- RIGHT HAND (Viewer's Left): Holding Branded Blue-and-Orange Walking Cup with Straw -->
+              <g id="wing-holding-cup">
+                <!-- Orange Straw / Skewer -->
+                <rect x="66" y="150" width="9" height="44" rx="4" transform="rotate(-14 66 150)" fill="#FF5500" stroke="#1A1A1A" stroke-width="4.5" />
+                <!-- Cup Body (Trapezoid) -->
+                <polygon points="48,194 114,182 106,264 58,272" fill="#0052CC" stroke="#1A1A1A" stroke-width="5.5" stroke-linejoin="round" />
+                <!-- Cup Orange Bottom Band -->
+                <polygon points="54,240 109,231 106,264 58,272" fill="#FF5500" stroke="#1A1A1A" stroke-width="4.5" stroke-linejoin="round" />
+                <!-- Cup White Lid -->
+                <rect x="43" y="182" width="76" height="14" rx="6" transform="rotate(-10 43 182)" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" />
+                <!-- Mini Brand Label on Cup -->
+                <text x="82" y="222" text-anchor="middle" transform="rotate(-10 82 222)" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="#FFD200" stroke="#1A1A1A" stroke-width="0.8">NAH NAH</text>
+
+                <!-- Wing Arm Wrapping Around Cup -->
+                <path d="M134 234 C112 246, 98 256, 86 254" fill="none" stroke="#1A1A1A" stroke-width="6.5" stroke-linecap="round" />
+                <!-- Cartoon White Wing-Hand Gripping Cup -->
+                <ellipse cx="52" cy="226" rx="14" ry="11" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" />
+                <ellipse cx="50" cy="242" rx="15" ry="11" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" />
+                <ellipse cx="54" cy="257" rx="13" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" />
+              </g>
+
+              <!-- LEFT WING / ARM (Viewer's Right): Pointing Forward Gesture -->
+              <g id="wing-pointing">
+                <path d="M284 228 C320 222, 344 206, 366 196 C380 190, 396 198, 390 212 C384 222, 368 224, 356 226 C366 234, 362 246, 348 248 C354 256, 346 266, 332 264 C308 262, 292 256, 282 252" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+              </g>
+
+              <!-- BACKWARD ELECTRIC COBALT BLUE SNAPBACK CAP WITH ORANGE STRAP -->
+              <g id="backward-snapback-cap">
+                <!-- Cap Crown -->
+                <path d="M148 112 C148 56, 276 56, 276 112 Z" fill="#0052CC" stroke="#1A1A1A" stroke-width="6.5" stroke-linejoin="round" />
+                <!-- Cap Top Button -->
+                <ellipse cx="212" cy="68" rx="12" ry="5" fill="#FF5500" stroke="#1A1A1A" stroke-width="4.5" />
+                <!-- Backward Bill / Brim Tucked Behind Head -->
+                <path d="M268 96 C296 104, 304 128, 286 138 L272 118 Z" fill="#003D99" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+                <!-- Forehead Cutout & Orange Adjustable Snapback Strap -->
+                <path d="M174 112 C174 88, 250 88, 250 112 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" />
+                <rect x="172" y="98" width="80" height="14" rx="6" fill="#FF5500" stroke="#1A1A1A" stroke-width="5" />
+                <!-- Snapback Dots -->
+                <circle cx="192" cy="105" r="2.2" fill="#1A1A1A" />
+                <circle cx="204" cy="105" r="2.2" fill="#1A1A1A" />
+                <circle cx="216" cy="105" r="2.2" fill="#1A1A1A" />
+                <circle cx="228" cy="105" r="2.2" fill="#1A1A1A" />
+                <!-- White Head Feather Tufts Poking Above Strap -->
+                <path d="M202 88 C198 72, 212 68, 216 82 C222 70, 234 76, 226 90" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- FACIAL FEATURES: DEFAULT CONFIDENT WINKING / SMILING EXPRESSION -->
+              <g id="captain-cluck-face-normal">
+                <!-- Bold Expressive Eyebrows -->
+                <path d="M164 122 L194 128" stroke="#1A1A1A" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M258 120 L228 128" stroke="#1A1A1A" stroke-width="6.5" stroke-linecap="round" />
+
+                <!-- Left Eye (Cheeky Energetic Wink) -->
+                <path d="M166 150 Q182 134 196 150" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+                <path d="M162 146 L154 142" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Right Eye (Large Round Cartoon Eye) -->
+                <circle cx="242" cy="148" r="20" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5.5" />
+                <circle cx="238" cy="148" r="9.5" fill="#1A1A1A" />
+                <circle cx="235" cy="144" r="3.5" fill="#FFFFFF" />
+
+                <!-- Orange Oval Cheek Blushes -->
+                <ellipse cx="164" cy="172" rx="13" ry="7.5" fill="#FF5500" opacity="0.85" />
+                <ellipse cx="258" cy="172" rx="13" ry="7.5" fill="#FF5500" opacity="0.85" />
+
+                <!-- Bright Red Double-Lobed Wattle -->
+                <path d="M198 186 C188 204, 196 222, 210 214 C212 212, 214 212, 216 214 C230 222, 238 204, 226 186 Z" fill="#D82300" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+
+                <!-- Yellow Beak (Enthusiastic Open Smile) -->
+                <path d="M188 168 Q212 152 236 168 Q212 176 188 168 Z" fill="#FFD200" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+                <path d="M192 169 Q212 198 232 169 Q212 176 192 169 Z" fill="#FF9900" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+                <!-- Inner Mouth & Tongue -->
+                <path d="M198 171 Q212 190 226 171 Z" fill="#D82300" />
+              </g>
+
+              <!-- FACIAL FEATURES: SHOCKED EXPRESSION ON CLICK -->
+              <g id="captain-cluck-face-shocked" class="hidden">
+                <!-- Eyebrows Shot High Up Above Cap Brim -->
+                <path d="M156 106 Q178 92 196 108" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" />
+                <path d="M266 106 Q244 92 226 108" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" />
+
+                <!-- Both Eyes Snapped Wide Bug-Open with Tiny Shrunken Pupils -->
+                <circle cx="180" cy="144" r="24" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" />
+                <circle cx="180" cy="144" r="5.5" fill="#1A1A1A" />
+                <circle cx="178" cy="142" r="2" fill="#FFFFFF" />
+
+                <circle cx="244" cy="144" r="24" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" />
+                <circle cx="244" cy="144" r="5.5" fill="#1A1A1A" />
+                <circle cx="242" cy="142" r="2" fill="#FFFFFF" />
+
+                <!-- Vertical Comic Shock Lines Under Eyes -->
+                <line x1="164" y1="173" x2="162" y2="184" stroke="#0052CC" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="174" y1="175" x2="173" y2="186" stroke="#0052CC" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="250" y1="175" x2="251" y2="186" stroke="#0052CC" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="260" y1="173" x2="262" y2="184" stroke="#0052CC" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Bright Red Wattle Pushed Down by Gasp -->
+                <path d="M198 206 C190 220, 198 234, 210 226 C212 225, 214 225, 216 226 C228 234, 236 220, 226 206 Z" fill="#D82300" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+
+                <!-- Beak Dropped Wide Open in a Dramatic Comic O-Gasp -->
+                <ellipse cx="212" cy="186" rx="22" ry="26" fill="#FFD200" stroke="#1A1A1A" stroke-width="5.5" />
+                <ellipse cx="212" cy="187" rx="15" ry="19" fill="#991B1B" stroke="#1A1A1A" stroke-width="4" />
+                <!-- Little Gasp Tongue -->
+                <path d="M202 198 Q212 190 222 198 Q212 206 202 198 Z" fill="#FF5500" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. INTERACTIVE 'BUILD YOUR CRUNCH' MENU (ZERO PRICES)     -->
+  <!-- ========================================================= -->
+  <section id="menu" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="inline-block bg-volcano text-white font-burst text-xl tracking-wider px-3.5 py-1 rounded-xl border-3 border-ink shadow-comic-sm mb-2 transform -rotate-1">
+          🔥 SO CRISPY!
+        </span>
+        <h2 class="section-comic-title text-4xl sm:text-5xl lg:text-6xl text-popYellow uppercase">
+          BUILD YOUR CRUNCH
+        </h2>
+        <p class="font-bold text-ink/80 text-base sm:text-lg mt-2">
+          Pick your mains &amp; sides, toss in 1 of our 8 signature glazes or powders—then share on social media to unlock a Secret VIP Launch Reward!
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs: All, Nah Nah Chikin, Nah Nah Sides -->
+      <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Menu Category Filters">
+        <button onclick="filterMenu('all')" data-filter="all" class="filter-tab comic-btn bg-popYellow text-ink font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-xl cursor-pointer">
+          All Menu
+        </button>
+        <button onclick="filterMenu('mains')" data-filter="mains" class="filter-tab comic-btn bg-white text-ink font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-xl cursor-pointer">
+          🍗 Nah Nah Chikin
+        </button>
+        <button onclick="filterMenu('sides')" data-filter="sides" class="filter-tab comic-btn bg-white text-ink font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-xl cursor-pointer">
+          🍟 Nah Nah Sides
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Grid (Rendered Dynamically via JS) -->
+    <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. THE 8 SIGNATURE SAUCES & POWDERS SHOWCASE              -->
+  <!-- ========================================================= -->
+  <section id="sauces" class="py-16 sm:py-20 halftone-orange border-y-4 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block bg-white text-ink font-burst text-xl sm:text-2xl tracking-wider px-4 py-1 rounded-xl border-3 border-ink shadow-comic-sm mb-3 transform rotate-1">
+          🌶️ CHOOSE YOUR FLAVOR!
+        </span>
+        <h2 class="section-comic-title text-4xl sm:text-5xl lg:text-6xl text-popYellow uppercase">
+          8 SIGNATURE GLAZES &amp; POWDERS
+        </h2>
+        <p class="font-bold text-white text-base sm:text-lg mt-3 bg-ink/90 px-5 py-2.5 rounded-2xl border-2 border-popYellow inline-block">
+          Every batch is hand-tossed fresh to order in stainless steel bowls for full-coat flavor!
+        </p>
+      </div>
+
+      <!-- 8 Sauce Comic Cards Grid -->
+      <div id="sauces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. BRAND STORY & HUMIDITY-PROOF CRUNCH TECH (3-PANEL)     -->
+  <!-- ========================================================= -->
+  <section id="story" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block bg-cobalt text-white font-burst text-xl tracking-wider px-4 py-1 rounded-xl border-3 border-ink shadow-comic-sm mb-3 transform -rotate-1">
+        📖 THE ORIGIN COMIC
+      </span>
+      <h2 class="section-comic-title text-4xl sm:text-5xl text-volcano uppercase">
+        BUILT FOR SINGAPORE’S PACE &amp; HUMIDITY
+      </h2>
+    </div>
+
+    <!-- 3-Panel Comic Strip -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+      <!-- Panel 1 -->
+      <article class="comic-card bg-white rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="bg-popYellow text-ink font-burst text-2xl px-3.5 py-0.5 rounded-xl border-3 border-ink shadow-comic-sm">
+              PANEL 01
+            </span>
+            <span class="font-kr font-black text-cobalt text-lg">나나치킨!</span>
+          </div>
+          <div class="halftone-blue rounded-2xl border-3 border-ink p-5 mb-5 text-center">
+            <span class="text-5xl block mb-2">🚇💨</span>
+            <span class="inline-block bg-white text-ink font-comic font-bold text-xl px-4 py-1 rounded-full border-3 border-ink shadow-comic-sm">
+              “NAH! TAKE THIS!”
+            </span>
+          </div>
+          <h3 class="font-comic font-bold text-2xl text-ink mb-2">
+            The Singlish Gesture of Generosity
+          </h3>
+          <p class="text-ink/80 font-medium text-sm sm:text-base leading-relaxed">
+            In Singapore, <strong>“Nah!”</strong> is the universal gesture of sliding something awesome across the counter to a friend. We stripped away sit-down restaurant waits and messy bone piles to deliver pure Korean street-food momentum.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t-2 border-dashed border-ink/20 font-extrabold text-xs uppercase text-cobalt">
+          Zero Reservations • Skewer-Ready Cups
+        </div>
+      </article>
+
+      <!-- Panel 2 -->
+      <article class="comic-card bg-white rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="bg-volcano text-white font-burst text-2xl px-3.5 py-0.5 rounded-xl border-3 border-ink shadow-comic-sm">
+              PANEL 02
+            </span>
+            <span class="font-burst text-buldak text-xl tracking-wide">GLASS CRUST!</span>
+          </div>
+          <div class="halftone-yellow rounded-2xl border-3 border-ink p-5 mb-5 text-center">
+            <span class="text-5xl block mb-2">🍗⚡</span>
+            <span class="inline-block bg-ink text-popYellow font-comic font-bold text-xl px-4 py-1 rounded-full border-3 border-white shadow-comic-sm">
+              85% HUMIDITY PROOF
+            </span>
+          </div>
+          <h3 class="font-comic font-bold text-2xl text-ink mb-2">
+            High-Starch Double-Fried Armor
+          </h3>
+          <p class="text-ink/80 font-medium text-sm sm:text-base leading-relaxed">
+            Singapore’s tropical 85% humidity turns regular wheat-flour fried chicken soggy in minutes. Our potato-and-cornstarch batter is double-fried to lock in juicy thigh meat behind a rigid, shatteringly crisp glass shell.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t-2 border-dashed border-ink/20 font-extrabold text-xs uppercase text-volcano">
+          Double-Fried • Audible Crunch
+        </div>
+      </article>
+
+      <!-- Panel 3 -->
+      <article class="comic-card bg-white rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="bg-cobalt text-white font-burst text-2xl px-3.5 py-0.5 rounded-xl border-3 border-ink shadow-comic-sm">
+              PANEL 03
+            </span>
+            <span class="font-burst text-cobalt text-xl tracking-wide">VENTED TECH!</span>
+          </div>
+          <div class="halftone-orange rounded-2xl border-3 border-ink p-5 mb-5 text-center">
+            <span class="text-5xl block mb-2">📦🌬️</span>
+            <span class="inline-block bg-white text-ink font-comic font-bold text-xl px-4 py-1 rounded-full border-3 border-ink shadow-comic-sm">
+              STEAM ESCAPE VENTS
+            </span>
+          </div>
+          <h3 class="font-comic font-bold text-2xl text-ink mb-2">
+            Commuter-Engineered Packaging
+          </h3>
+          <p class="text-ink/80 font-medium text-sm sm:text-base leading-relaxed">
+            Sealed boxes trap steam and ruin crispness before you reach the MRT platform. Every Nah-Cup and wing carton features laser-cut ventilation slots so hot steam escapes while your glaze stays glossy and crunchy.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t-2 border-dashed border-ink/20 font-extrabold text-xs uppercase text-ink">
+          MRT-Friendly • Anti-Soggy Vents
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. FLAGSHIP OUTLET (MAPEX #B1-01) & SOCIAL COMMUNITY HUB   -->
+  <!-- ========================================================= -->
+  <section id="outlet" class="py-16 sm:py-20 halftone-blue border-t-4 border-ink text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block bg-popYellow text-ink font-burst text-xl sm:text-2xl tracking-wider px-4 py-1 rounded-xl border-3 border-ink shadow-comic-sm mb-3 transform rotate-1">
+          📍 SINGAPORE FLAGSHIP KIOSK
+        </span>
+        <h2 class="section-comic-title text-4xl sm:text-5xl text-white uppercase">
+          VISIT US AT MAPEX #B1-01
+        </h2>
+        <p class="font-bold text-white/95 text-base sm:text-lg mt-2">
+          Spot Captain Cluck’s 1.4m statue at the counter and flash your social share coupon for instant launch perks!
+        </p>
+      </div>
+
+      <!-- Single Flagship Outlet Card (Mapex #B1-01) -->
+      <div class="max-w-2xl mx-auto mb-14">
+        <div class="comic-card bg-creamPaper text-ink rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="bg-volcano text-white font-extrabold text-xs sm:text-sm uppercase px-3.5 py-1 rounded-full border-2 border-ink shadow-comic-sm">
+                🔥 Flagship Outlet • Open Now
+              </span>
+              <span class="font-extrabold text-xs sm:text-sm text-cobalt bg-cobalt/10 px-3 py-1 rounded-full border border-cobalt/30">
+                CC17 Marymount MRT
+              </span>
+            </div>
+
+            <h3 class="font-comic font-bold text-3xl sm:text-4xl text-ink mb-1.5">
+              Mapex #B1-01
+            </h3>
+            <p class="text-base sm:text-lg font-bold text-ink/80 mb-5">
+              37 Jalan Pemimpin, #B1-01 Mapex, Singapore 577177
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <div class="bg-popYellow/45 border-2 border-ink rounded-2xl px-4 py-3">
+                <span class="block text-[11px] font-black uppercase text-ink/70">🕒 OPERATING HOURS</span>
+                <span class="font-extrabold text-sm sm:text-base text-ink block">11:30 AM – 4:00 PM</span>
+                <span class="font-bold text-xs text-volcano block">Sunday – Friday Only (Closed Saturdays)</span>
+              </div>
+              <div class="bg-cobalt/10 border-2 border-ink rounded-2xl px-4 py-3">
+                <span class="block text-[11px] font-black uppercase text-cobalt">🎟️ SOCIAL SHARE PERK</span>
+                <span class="font-extrabold text-sm sm:text-base text-ink">Secret VIP Launch Treat! 🎁</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href="https://maps.google.com/?q=37+Jalan+Pemimpin+Mapex+Singapore+577177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="comic-btn flex-1 bg-white hover:bg-popYellow/40 text-ink font-comic font-bold text-lg py-3.5 px-5 rounded-2xl text-center flex items-center justify-center gap-2"
+            >
+              <span>GET DIRECTIONS</span>
+              <span>🗺️</span>
+            </a>
+            <button
+              onclick="openRedeemFromOutlet()"
+              class="comic-btn flex-1 bg-cobalt hover:bg-cobaltDark text-white font-comic font-bold text-lg py-3.5 px-5 rounded-2xl cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>REDEEM SECRET LAUNCH PERK</span>
+              <span>⚡</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join the Crunch Squad: Official Social Community Hub -->
+      <div class="comic-card halftone-yellow text-ink rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto mb-12 text-center">
+        <span class="inline-block bg-cobalt text-white font-burst text-xl tracking-wider px-4 py-0.5 rounded-full border-2 border-ink shadow-comic-sm mb-2 transform -rotate-1">
+          📲 JOIN THE CRUNCH SQUAD!
+        </span>
+        <h3 class="font-comic font-bold text-3xl sm:text-4xl text-ink mb-2">
+          FOLLOW @NAHNAHCHIKIN FOR DROPS &amp; SECRET SAUCES
+        </h3>
+        <p class="text-sm sm:text-base font-bold text-ink/80 max-w-xl mx-auto mb-6">
+          Snap a photo with Captain Cluck at Mapex #B1-01, tag us on your socials, and unlock instant VIP launch coupons!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a
+            href="https://www.instagram.com/nahnahchikin?utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="comic-btn bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white font-comic font-bold text-lg py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5"
+          >
+            <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>INSTAGRAM</span>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@nahnahchikin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="comic-btn bg-ink text-white hover:bg-neutral-800 font-comic font-bold text-lg py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5"
+          >
+            <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span>TIKTOK</span>
+          </a>
+
+          <a
+            href="https://www.facebook.com/share/1CNWqtpEaS/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="comic-btn bg-cobalt hover:bg-cobaltDark text-white font-comic font-bold text-lg py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5"
+          >
+            <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+            </svg>
+            <span>FACEBOOK</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Social & Copyright Footer -->
+      <footer class="pt-8 border-t-4 border-ink flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div>
+          <div class="font-comic font-bold text-2xl text-popYellow" style="-webkit-text-stroke: 1px #1A1A1A;">
+            NAH NAH CHIKIN (나나치킨)
+          </div>
+          <p class="text-xs sm:text-sm text-white/85 font-semibold mt-1">
+            FAST. FRESH. CRISP. • Mapex #B1-01 Singapore • Sun–Fri: 11:30 AM – 4:00 PM (Closed Saturdays)
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <a
+            href="https://www.instagram.com/nahnahchikin?utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="comic-btn bg-white text-ink font-extrabold text-xs px-3.5 py-2 rounded-xl hover:bg-popYellow"
+          >
+            📸 Instagram
+          </a>
+          <a
+            href="https://www.tiktok.com/@nahnahchikin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="comic-btn bg-ink text-white font-extrabold text-xs px-3.5 py-2 rounded-xl hover:bg-neutral-800"
+          >
+            🎵 TikTok
+          </a>
+          <a
+            href="https://www.facebook.com/share/1CNWqtpEaS/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="comic-btn bg-cobalt text-white font-extrabold text-xs px-3.5 py-2 rounded-xl hover:bg-cobaltDark"
+          >
+            👍 Facebook
+          </a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SAUCE & SIZE CUSTOMIZER MODAL (ZERO PRICES)               -->
+  <!-- ========================================================= -->
+  <div id="sauce-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
+    <div class="bg-creamPaper border-4 border-ink shadow-comic-lg rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative">
+      <button onclick="closeSauceModal()" class="comic-btn bg-volcano text-white w-9 h-9 rounded-full font-black text-base flex items-center justify-center absolute top-4 right-4 cursor-pointer" aria-label="Close Modal">
+        ✕
+      </button>
+
+      <span class="inline-block bg-cobalt text-white font-burst text-lg px-3 py-0.5 rounded-lg border-2 border-ink mb-2">
+        CUSTOMIZE YOUR CRUNCH
+      </span>
+      <h3 id="modal-item-title" class="font-comic font-bold text-2xl sm:text-3xl text-ink mb-1">Item Name</h3>
+      <p id="modal-item-desc" class="text-xs sm:text-sm font-semibold text-ink/75 mb-5">Description</p>
+
+      <!-- Step 1: Portion Size -->
+      <div id="modal-size-section" class="mb-5">
+        <label class="block font-extrabold text-xs uppercase tracking-wider text-ink mb-2">
+          1. Pick Portion Size:
+        </label>
+        <div id="modal-size-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Step 2: Sauce Selection -->
+      <div id="modal-sauce-section" class="mb-6">
+        <label class="block font-extrabold text-xs uppercase tracking-wider text-ink mb-2">
+          2. Choose 1 of 8 Signature Glazes / Powders:
+        </label>
+        <div id="modal-sauce-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Confirm Add to Crunch Bag CTA -->
+      <button
+        id="modal-confirm-btn"
+        onclick="confirmAddItem()"
+        class="comic-btn w-full bg-popYellow hover:bg-yellow-300 text-ink font-comic font-bold text-xl py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <span>ADD TO CRUNCH BAG</span>
+        <span class="text-xl">🍗</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OUT 'CRUNCH BAG' DRAWER (ZERO PRICES)               -->
+  <!-- ========================================================= -->
+  <div id="bag-overlay" onclick="toggleBagDrawer(false)" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-xs"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-creamPaper border-l-4 border-ink shadow-comic-lg transform translate-x-full transition-transform duration-300 flex flex-col" aria-label="Crunch Bag Drawer">
+    <!-- Drawer Header -->
+    <div class="bg-cobalt text-white p-5 border-b-4 border-ink flex items-center justify-between">
+      <div>
+        <span class="font-burst text-popYellow text-lg tracking-wider block leading-none">NAH! TAKE THIS!</span>
+        <h3 class="font-comic font-bold text-2xl">MY CRUNCH BAG</h3>
+      </div>
+      <button onclick="toggleBagDrawer(false)" class="comic-btn bg-volcano text-white w-10 h-10 rounded-full font-black text-lg flex items-center justify-center cursor-pointer" aria-label="Close Crunch Bag">
+        ✕
+      </button>
+    </div>
+
+    <!-- Flagship Outlet Banner -->
+    <div class="bg-popYellow/40 p-4 border-b-3 border-ink flex items-center justify-between">
+      <div>
+        <span class="block font-extrabold text-[11px] uppercase text-ink/70">📍 REDEMPTION OUTLET</span>
+        <span class="font-comic font-bold text-base text-ink">Mapex #B1-01 (Singapore)</span>
+      </div>
+      <span class="bg-volcano text-white font-extrabold text-[11px] px-2.5 py-1 rounded-full border border-ink">FLAGSHIP</span>
+    </div>
+
+    <!-- Bag Items List -->
+    <div id="bag-items-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <!-- Social Coupon Claim Footer -->
+    <div class="p-5 bg-white border-t-4 border-ink space-y-3.5">
+      <div class="bg-popYellow/30 border-2 border-ink rounded-xl p-3 flex items-center justify-between">
+        <span class="font-extrabold text-xs uppercase text-ink">Items in Crunch Bag</span>
+        <span id="bag-total-items" class="font-comic font-bold text-xl text-cobalt">0 Items</span>
+      </div>
+      <p class="text-xs font-semibold text-ink/75">
+        🎁 Share your Nah Nah Chikin craving lineup on social media to unlock a <strong>Mystery VIP Launch Treat</strong> for Mapex #B1-01!
+      </p>
+      <button
+        id="checkout-btn"
+        onclick="openShareUnlockModal()"
+        disabled
+        class="comic-btn w-full bg-volcano disabled:opacity-40 disabled:pointer-events-none text-white font-comic font-bold text-xl py-3.5 rounded-2xl cursor-pointer uppercase flex items-center justify-center gap-2"
+      >
+        <span>SHARE &amp; UNLOCK MYSTERY REWARD</span>
+        <span>🎟️</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- SOCIAL-SHARE-TO-UNLOCK LAUNCH COUPON MODAL                -->
+  <!-- ========================================================= -->
+  <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="coupon-modal-heading">
+    <div class="bg-creamPaper border-4 border-ink shadow-comic-lg rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 text-center relative">
+      <!-- Close Button -->
+      <button onclick="closeTicketModal()" class="comic-btn bg-volcano text-white w-9 h-9 rounded-full font-black text-base flex items-center justify-center absolute top-4 right-4 cursor-pointer z-10" aria-label="Close Coupon Modal">
+        ✕
+      </button>
+
+      <!-- STEP A: SHARE TO UNLOCK VIEW -->
+      <div id="share-step-view">
+        <div class="halftone-blue -mx-6 -mt-6 p-5 border-b-4 border-ink mb-5 text-white">
+          <span class="inline-block bg-popYellow text-ink font-burst text-xl px-4 py-0.5 rounded-full border-2 border-ink mb-2 transform -rotate-1">
+            📲 SHARE &amp; UNLOCK!
+          </span>
+          <h3 id="coupon-modal-heading" class="font-comic font-bold text-2xl sm:text-3xl text-white leading-tight">
+            SHARE ON SOCIALS TO REDEEM!
+          </h3>
+          <p class="text-xs sm:text-sm font-semibold text-white/90 mt-1">
+            Share Nah Nah Chikin on Instagram, TikTok, or Facebook to reveal your VIP launch voucher for Mapex #B1-01!
+          </p>
+        </div>
+
+        <!-- Preview of User's Shareable Craving Card -->
+        <div class="bg-white border-3 border-ink rounded-2xl p-4 text-left mb-4 shadow-comic-sm">
+          <div class="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-2 mb-2">
+            <span class="font-comic font-bold text-base text-cobalt">🍗 MY NAH NAH CHIKIN CRAVING</span>
+            <span class="bg-popYellow text-ink font-extrabold text-[11px] px-2 py-0.5 rounded-md border border-ink">Mapex #B1-01</span>
+          </div>
+          <div id="share-craving-preview" class="text-xs font-bold text-ink space-y-1 max-h-28 overflow-y-auto"></div>
+        </div>
+
+        <!-- Direct Clickable Official Social Share & Follow Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+          <a
+            href="https://www.instagram.com/nahnahchikin?utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="triggerSocialShare('Instagram')"
+            class="comic-btn bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>📸</span>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@nahnahchikin"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="triggerSocialShare('TikTok')"
+            class="comic-btn bg-ink text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🎵</span>
+            <span>TikTok</span>
+          </a>
+
+          <a
+            href="https://www.facebook.com/share/1CNWqtpEaS/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="triggerSocialShare('Facebook')"
+            class="comic-btn bg-cobalt text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>👍</span>
+            <span>Facebook</span>
+          </a>
+        </div>
+
+        <!-- Copy Ready-to-Paste Shoutout Caption Button -->
+        <button
+          type="button"
+          onclick="copyShareCaption()"
+          class="comic-btn w-full bg-white hover:bg-popYellow/30 text-ink font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl mb-4 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>📋</span>
+          <span>COPY READY-TO-PASTE SHOUTOUT CAPTION</span>
+        </button>
+
+        <!-- Direct Confirmation Unlock Button -->
+        <button
+          type="button"
+          onclick="unlockLaunchCoupon('Social Share')"
+          class="comic-btn w-full bg-popYellow hover:bg-yellow-300 text-ink font-comic font-bold text-lg sm:text-xl py-3.5 rounded-2xl cursor-pointer uppercase"
+        >
+          I’VE SHARED IT! UNLOCK COUPON 🎟️
+        </button>
+      </div>
+
+      <!-- STEP B: UNLOCKED VIP LAUNCH VOUCHER VIEW -->
+      <div id="unlocked-coupon-view" class="hidden">
+        <div class="halftone-yellow -mx-6 -mt-6 p-5 border-b-4 border-ink mb-5">
+          <span class="inline-block bg-volcano text-white font-burst text-xl px-4 py-0.5 rounded-full border-2 border-ink mb-2">
+            💥 BOOM! VOUCHER UNLOCKED!
+          </span>
+          <h3 class="font-comic font-bold text-3xl text-ink leading-tight">
+            VIP LAUNCH COUPON
+          </h3>
+          <p id="unlocked-platform-note" class="text-xs font-extrabold text-cobalt uppercase mt-1">
+            Unlocked via Social Share
+          </p>
+        </div>
+
+        <!-- Collectible Comic Coupon Ticket -->
+        <div class="bg-cobalt text-white border-4 border-ink rounded-2xl p-5 mb-4 shadow-comic relative">
+          <div class="bg-popYellow text-ink font-burst text-xl tracking-wider px-3 py-1 rounded-lg border-2 border-ink inline-block mb-2 transform -rotate-1">
+            FREE PICKLED WHITE RADISH SIDE!
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-white/95 mb-4">
+            Flash this ticket at our <span class="underline text-popYellow font-extrabold">Mapex #B1-01</span> counter (11:30 AM – 4:00 PM, Sun–Fri only; Closed Saturdays) to redeem your complimentary crisp Korean white radish cup!
+          </p>
+
+          <!-- Voucher Code Box -->
+          <div class="bg-white text-ink border-3 border-ink rounded-xl p-3 flex items-center justify-between gap-2">
+            <div class="text-left">
+              <span class="block text-[10px] font-black uppercase text-ink/60">VIP VOUCHER CODE</span>
+              <span id="voucher-code-text" class="font-burst text-3xl tracking-widest text-volcano">NAH-RADISH-VIP</span>
+            </div>
+            <button
+              type="button"
+              onclick="copyVoucherCode()"
+              class="comic-btn bg-popYellow text-ink font-extrabold text-xs px-3.5 py-2 rounded-lg cursor-pointer shrink-0"
+            >
+              COPY CODE
+            </button>
+          </div>
+
+          <!-- Stylized Scannable Barcode Visual -->
+          <div class="mt-4 bg-white rounded-xl p-2.5 border-2 border-ink">
+            <div class="h-10 w-full flex items-stretch justify-between gap-[2px]" aria-hidden="true">
+              <div class="bg-ink w-1.5"></div><div class="bg-ink w-0.5"></div><div class="bg-ink w-2"></div><div class="bg-ink w-1"></div>
+              <div class="bg-ink w-0.5"></div><div class="bg-ink w-2.5"></div><div class="bg-ink w-1"></div><div class="bg-ink w-0.5"></div>
+              <div class="bg-ink w-1.5"></div><div class="bg-ink w-2"></div><div class="bg-ink w-0.5"></div><div class="bg-ink w-1"></div>
+              <div class="bg-ink w-2.5"></div><div class="bg-ink w-1"></div><div class="bg-ink w-0.5"></div><div class="bg-ink w-1.5"></div>
+              <div class="bg-ink w-1"></div><div class="bg-ink w-2"></div><div class="bg-ink w-0.5"></div><div class="bg-ink w-1.5"></div>
+              <div class="bg-ink w-0.5"></div><div class="bg-ink w-2"></div><div class="bg-ink w-1"></div><div class="bg-ink w-1.5"></div>
+            </div>
+            <div id="ticket-number" class="font-mono font-extrabold text-[11px] text-ink tracking-widest mt-1">
+              NNC-MAPEX-VIP-888
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="finishAndResetBag()"
+          class="comic-btn w-full bg-popYellow text-ink font-comic font-bold text-xl py-3.5 rounded-2xl cursor-pointer"
+        >
+          AWESOME! SAVE &amp; DONE 🍗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOAST NOTIFICATION BANNER                                 -->
+  <!-- ========================================================= -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-popYellow font-comic font-bold text-base sm:text-lg px-6 py-3 rounded-full border-3 border-popYellow shadow-comic text-center whitespace-nowrap">
+    Added to Crunch Bag!
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC                                          -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. ACTUAL MENU & 8 SIGNATURE FLAVORS DATA (ZERO PRICES)
+    const SAUCES = [
+      {
+        id: 'classic-soy',
+        name: 'Classic Soy',
+        heat: 0,
+        badge: 'SAVORY CLASSIC',
+        badgeColor: 'bg-cobalt text-white',
+        profile: 'Traditional Korean light soy glaze infused with ginger, mirin, and toasted sesame.',
+        pairing: 'Best on Classic Bone-In Wings'
+      },
+      {
+        id: 'roasted-garlic-soy',
+        name: 'Roasted Garlic Soy',
+        heat: 0,
+        badge: 'SG #1 FAVORITE',
+        badgeColor: 'bg-popYellow text-ink',
+        profile: 'Rich caramelized soy reduction loaded with aromatic roasted minced garlic.',
+        pairing: 'Best on Nah-Cup Popcorn Chikin'
+      },
+      {
+        id: 'sweet-spicy-soy',
+        name: 'Sweet & Spicy Soy',
+        heat: 1,
+        badge: 'SWEET HEAT',
+        badgeColor: 'bg-volcano text-white',
+        profile: 'Sticky honey-soy reduction balanced with a bright, tangy Korean chili kick.',
+        pairing: 'Best on Crispy Tofu Bites'
+      },
+      {
+        id: 'spicy-soy',
+        name: 'Spicy Soy',
+        heat: 2,
+        badge: 'UMAMI KICK',
+        badgeColor: 'bg-volcano text-white',
+        profile: 'Deep savory soy glaze kicked up with crushed chilies and cracked black pepper.',
+        pairing: 'Best with Signature Mayo Rice'
+      },
+      {
+        id: 'nah-nah-fire',
+        name: 'Nah-Nah Fire',
+        heat: 3,
+        badge: 'VOLCANO HEAT',
+        badgeColor: 'bg-buldak text-white',
+        profile: 'Fiery, smoky charred Korean chili glaze engineered for serious spice lovers.',
+        pairing: 'Cool down with Pickled White Radish!'
+      },
+      {
+        id: 'sweet-cheese-powder',
+        name: 'Sweet Cheese Powder',
+        heat: 0,
+        badge: '100% CRUNCH LOCK',
+        badgeColor: 'bg-popYellow text-ink',
+        profile: 'Savory-sweet cheddar and milk dry seasoning—zero moisture so batter stays glass-crisp!',
+        pairing: 'Best on Popcorn Chikin & Fries'
+      },
+      {
+        id: 'sweet-curry-powder',
+        name: 'Sweet Curry Powder',
+        heat: 0,
+        badge: 'NOT SPICY • 0 HEAT',
+        badgeColor: 'bg-popYellow text-ink',
+        profile: 'Aromatic, mild, sweet & savory Japanese-style curry dust with zero chili heat—not spicy at all!',
+        pairing: 'Best on Crispy Tofu & Onion Rings'
+      },
+      {
+        id: 'creamy-ranch',
+        name: 'Creamy Ranch',
+        heat: 0,
+        badge: 'NOT SPICY • 0 HEAT',
+        badgeColor: 'bg-cobalt text-white',
+        profile: 'Smooth, tangy herb-buttermilk ranch seasoning/dip with zero chili heat.',
+        pairing: 'Best on Wings & Shoestring Fries'
+      }
+    ];
+
+    const MENU_ITEMS = [
+      // CATEGORY 1: NAH NAH CHIKIN (MAINS / BEST SELLERS)
+      {
+        id: 'nah-cup-popcorn-chikin',
+        category: 'mains',
+        categoryLabel: 'Nah Nah Chikin',
+        name: 'Nah-Cup Popcorn Chikin',
+        badge: '🔥 BEST SELLER',
+        badgeColor: 'bg-popYellow text-ink',
+        emoji: '🥤🍗',
+        desc: 'Double-fried boneless chicken thigh bites tossed fresh in your choice of glaze or dust, served in a signature walking cup.',
+        customizableSauce: true,
+        sizes: [
+          { label: 'Signature Cup' }
+        ]
+      },
+      {
+        id: 'crispy-tofu-bites',
+        category: 'mains',
+        categoryLabel: 'Nah Nah Chikin',
+        name: 'Crispy Tofu Bites',
+        badge: '🔥 BEST SELLER',
+        badgeColor: 'bg-popYellow text-ink',
+        emoji: '🧈✨',
+        desc: 'Golden-fried crispy tofu cubes with a shatteringly crisp outer shell and pillowy center, tossed in your choice of glaze or dust.',
+        customizableSauce: true,
+        sizes: [
+          { label: 'Signature Cup' }
+        ]
+      },
+      {
+        id: 'classic-bone-in-wings',
+        category: 'mains',
+        categoryLabel: 'Nah Nah Chikin',
+        name: 'Classic Bone-In Wings',
+        badge: '🔥 BEST SELLER',
+        badgeColor: 'bg-popYellow text-ink',
+        emoji: '🍗🔥',
+        desc: 'Shatteringly crisp double-fried wings coated in your favorite signature flavor and packed in a vented takeaway tray.',
+        customizableSauce: true,
+        sizes: [
+          { label: 'Classic Tray' }
+        ]
+      },
+      // CATEGORY 2: NAH NAH SIDES (NO DRINKS)
+      {
+        id: 'shoestring-fries',
+        category: 'sides',
+        categoryLabel: 'Nah Nah Sides',
+        name: 'Shoestring Fries',
+        badge: 'NAH NAH SIDE',
+        badgeColor: 'bg-white text-ink',
+        emoji: '🍟',
+        desc: 'Crispy golden shoestring fries fried fresh to order.',
+        customizableSauce: false,
+        sizes: [{ label: 'Regular Side' }]
+      },
+      {
+        id: 'onion-rings',
+        category: 'sides',
+        categoryLabel: 'Nah Nah Sides',
+        name: 'Onion Rings',
+        badge: 'NAH NAH SIDE',
+        badgeColor: 'bg-white text-ink',
+        emoji: '🧅',
+        desc: 'Crunchy battered golden onion rings with a sweet, tender center.',
+        customizableSauce: false,
+        sizes: [{ label: 'Regular Side' }]
+      },
+      {
+        id: 'kimchi',
+        category: 'sides',
+        categoryLabel: 'Nah Nah Sides',
+        name: 'Kimchi',
+        badge: 'NAH NAH SIDE',
+        badgeColor: 'bg-buldak text-white',
+        emoji: '🥬🌶️',
+        desc: 'Tangy, refreshing fermented Korean napa cabbage banchan.',
+        customizableSauce: false,
+        sizes: [{ label: 'Chilled Cup' }]
+      },
+      {
+        id: 'pickled-white-radish',
+        category: 'sides',
+        categoryLabel: 'Nah Nah Sides',
+        name: 'Pickled White Radish',
+        badge: 'NAH NAH SIDE',
+        badgeColor: 'bg-white text-ink',
+        emoji: '🧊✨',
+        desc: 'Crisp, sweet-and-tangy cubed Korean white radish (Danmuji)—the ultimate crunch refresher!',
+        customizableSauce: false,
+        sizes: [{ label: 'Chilled Cup' }]
+      },
+      {
+        id: 'signature-mayo-rice',
+        category: 'sides',
+        categoryLabel: 'Nah Nah Sides',
+        name: 'Signature Mayo Rice',
+        badge: 'HOUSE SPECIAL',
+        badgeColor: 'bg-cobalt text-white',
+        emoji: '🍚💛',
+        desc: 'Steamed short-grain rice topped with our house-special savory mayo drizzle.',
+        customizableSauce: false,
+        sizes: [{ label: 'Signature Bowl' }]
+      },
+      {
+        id: 'salad',
+        category: 'sides',
+        categoryLabel: 'Nah Nah Sides',
+        name: 'Salad',
+        badge: 'NAH NAH SIDE',
+        badgeColor: 'bg-emerald-500 text-white',
+        emoji: '🥗',
+        desc: 'Fresh crisp garden greens for a light, refreshing balance.',
+        customizableSauce: false,
+        sizes: [{ label: 'Fresh Bowl' }]
+      }
+    ];
+
+    // 2. APPLICATION STATE
+    let cart = [];
+    let currentFilter = 'all';
+    let activeModalItem = null;
+    let selectedSizeIndex = 0;
+    let selectedSauceId = 'roasted-garlic-soy';
+
+    // 3. INTERACTIVE CAPTAIN CLUCK CLICK REACTION (SHOCKED EXPRESSION + ROTATING "NAH!" EXCLAMATIONS)
+    let cluckResetTimer;
+    let isCluckShocked = false;
+    let exclamationIndex = 0;
+    const CLUCK_EXCLAMATIONS = [
+      { title: '“NAH!” 😱🍗', sub: 'SO CRISPY!!' },
+      { title: '“NAH! SO CRISPY!” 💥', sub: 'GLASS CRUST!' },
+      { title: '“NAH! TAKE THIS!” 🔥', sub: 'FRESHLY TOSSED!' }
+    ];
+
+    function setCaptainCluckState(shocked) {
+      isCluckShocked = shocked;
+      const bubble = document.getElementById('mascot-speech-bubble');
+      const title = document.getElementById('mascot-speech-title');
+      const sub = document.getElementById('mascot-speech-sub');
+      const mascotEl = document.getElementById('captain-cluck-trigger');
+      const normalFace = document.getElementById('captain-cluck-face-normal');
+      const shockedFace = document.getElementById('captain-cluck-face-shocked');
+      const shockEffects = document.getElementById('shock-effects-group');
+      const boomLabel = document.getElementById('boom-burst-label');
+
+      if (!title || !sub || !bubble || !mascotEl || !normalFace || !shockedFace) return;
+
+      if (shocked) {
+        const line = CLUCK_EXCLAMATIONS[exclamationIndex % CLUCK_EXCLAMATIONS.length];
+        exclamationIndex += 1;
+
+        normalFace.classList.add('hidden');
+        shockedFace.classList.remove('hidden');
+        if (shockEffects) shockEffects.classList.remove('hidden');
+        if (boomLabel) boomLabel.textContent = 'WHOA!';
+
+        title.textContent = line.title;
+        title.classList.add('text-volcano');
+        sub.textContent = line.sub;
+        bubble.classList.add('shocked-bubble', 'scale-105', '-rotate-2');
+
+        mascotEl.classList.remove('mascot-shocked');
+        void mascotEl.offsetWidth;
+        mascotEl.classList.add('mascot-shocked');
+      } else {
+        shockedFace.classList.add('hidden');
+        normalFace.classList.remove('hidden');
+        if (shockEffects) shockEffects.classList.add('hidden');
+        if (boomLabel) boomLabel.textContent = 'BOOM!';
+
+        title.textContent = '“Nah! Take this!”';
+        title.classList.remove('text-volcano');
+        sub.textContent = 'Click Captain Cluck! 👆';
+        bubble.classList.remove('shocked-bubble', 'scale-105', '-rotate-2');
+        mascotEl.classList.remove('mascot-shocked');
+      }
+    }
+
+    function triggerCaptainCluckNah() {
+      clearTimeout(cluckResetTimer);
+
+      if (isCluckShocked) {
+        setCaptainCluckState(false);
+        return;
+      }
+
+      setCaptainCluckState(true);
+
+      // Synthesize playful comic pop/squawk sound via Web Audio API
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(280, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(740, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        }
+      } catch (e) {}
+
+      showToast('Captain Cluck: “NAH!” 😱🍗💥');
+
+      cluckResetTimer = setTimeout(() => {
+        setCaptainCluckState(false);
+      }, 1900);
+    }
+
+    // 4. RENDER MENU CARDS (ZERO PRICES)
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = currentFilter === 'all'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const sizeBadges = item.sizes.map(s =>
+          `<span class="bg-creamPaper border-2 border-ink px-2.5 py-0.5 rounded-lg text-xs font-extrabold">${s.label}</span>`
+        ).join('');
+
+        return `
+          <article class="comic-card bg-white rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="${item.badgeColor} font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full border-2 border-ink shadow-comic-sm">
+                  ${item.badge}
+                </span>
+                <span class="bg-cobalt text-white font-extrabold text-xs px-3 py-1 rounded-xl border-2 border-ink shadow-comic-sm">
+                  ${item.categoryLabel}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3 my-2">
+                <div class="w-14 h-14 rounded-2xl halftone-blue-subtle border-3 border-ink flex items-center justify-center text-2xl shrink-0">
+                  ${item.emoji}
+                </div>
+                <h3 class="font-comic font-bold text-2xl text-ink leading-tight">
+                  ${item.name}
+                </h3>
+              </div>
+
+              <p class="text-sm font-medium text-ink/80 leading-relaxed mb-4">
+                ${item.desc}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${sizeBadges}
+              </div>
+            </div>
+
+            <button
+              onclick="handleMenuAction('${item.id}')"
+              class="comic-btn w-full ${item.customizableSauce ? 'bg-volcano hover:bg-volcanoDark text-white' : 'bg-cobalt hover:bg-cobaltDark text-white'} font-comic font-bold text-lg py-3 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>${item.customizableSauce ? 'PICK FLAVOR & ADD TO BAG 🔥' : 'ADD TO CRUNCH BAG +'}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 5. RENDER 6 SIGNATURE SAUCES & FILTER TABS
+    function renderSauces() {
+      const grid = document.getElementById('sauces-grid');
+      if (!grid) return;
+      grid.innerHTML = SAUCES.map(sauce => {
+        const heatIcons = sauce.heat > 0 ? '🔥'.repeat(sauce.heat) : '✨';
+        return `
+          <article class="comic-card bg-creamPaper rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="${sauce.badgeColor} font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full border-2 border-ink shadow-comic-sm">
+                  ${sauce.badge}
+                </span>
+                <span class="text-lg">${heatIcons}</span>
+              </div>
+              <h3 class="font-comic font-bold text-2xl text-ink mb-2">${sauce.name}</h3>
+              <p class="text-sm font-medium text-ink/80 leading-relaxed mb-4">${sauce.profile}</p>
+            </div>
+            <div class="bg-popYellow/35 border-2 border-ink rounded-xl px-3 py-2 text-xs font-extrabold text-ink">
+              💡 ${sauce.pairing}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterMenu(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        if (tab.dataset.filter === category) {
+          tab.classList.remove('bg-white');
+          tab.classList.add('bg-popYellow');
+        } else {
+          tab.classList.remove('bg-popYellow');
+          tab.classList.add('bg-white');
+        }
+      });
+      renderMenu();
+    }
+
+    // 6. SAUCE & PORTION MODAL LOGIC (ZERO PRICES)
+    function handleMenuAction(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (!item.customizableSauce && item.sizes.length === 1) {
+        addToCart({
+          key: `${item.id}-default`,
+          name: item.name,
+          size: item.sizes[0].label,
+          sauce: null,
+          qty: 1
+        });
+        showToast(`Added ${item.name} to Crunch Bag! 🍗`);
+        return;
+      }
+
+      activeModalItem = item;
+      selectedSizeIndex = 0;
+      selectedSauceId = 'roasted-garlic-soy';
+
+      document.getElementById('modal-item-title').textContent = item.name;
+      document.getElementById('modal-item-desc').textContent = item.desc;
+
+      const sizeSection = document.getElementById('modal-size-section');
+      const sizeContainer = document.getElementById('modal-size-options');
+      if (item.sizes.length > 1) {
+        sizeSection.classList.remove('hidden');
+        sizeContainer.innerHTML = item.sizes.map((s, idx) => `
+          <button
+            type="button"
+            onclick="selectModalSize(${idx})"
+            class="size-choice-btn p-3 rounded-xl border-3 border-ink text-center cursor-pointer transition-all ${idx === 0 ? 'bg-popYellow shadow-comic-sm' : 'bg-white'}"
+          >
+            <div class="font-comic font-bold text-sm sm:text-base text-ink">${s.label}</div>
+          </button>
+        `).join('');
+      } else {
+        sizeSection.classList.add('hidden');
+      }
+
+      const sauceSection = document.getElementById('modal-sauce-section');
+      const sauceContainer = document.getElementById('modal-sauce-options');
+      if (item.customizableSauce) {
+        sauceSection.classList.remove('hidden');
+        sauceContainer.innerHTML = SAUCES.map(sauce => {
+          const isSelected = sauce.id === selectedSauceId;
+          const heatText = sauce.heat > 0 ? '🔥'.repeat(sauce.heat) : '✨';
+          return `
+            <button
+              type="button"
+              onclick="selectModalSauce('${sauce.id}')"
+              data-sauce-id="${sauce.id}"
+              class="sauce-choice-btn p-2.5 rounded-xl border-3 border-ink text-left cursor-pointer transition-all flex items-center justify-between gap-2 ${isSelected ? 'bg-volcano text-white shadow-comic-sm' : 'bg-white text-ink'}"
+            >
+              <div>
+                <div class="font-extrabold text-sm">${sauce.name}</div>
+                ${sauce.id.includes('powder') ? '<span class="text-[10px] font-black uppercase underline">100% Humidity-Proof</span>' : ''}
+              </div>
+              <span class="text-sm">${heatText}</span>
+            </button>
+          `;
+        }).join('');
+      } else {
+        sauceSection.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('sauce-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectModalSize(index) {
+      selectedSizeIndex = index;
+      document.querySelectorAll('.size-choice-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-popYellow', 'shadow-comic-sm');
+        } else {
+          btn.classList.remove('bg-popYellow', 'shadow-comic-sm');
+          btn.classList.add('bg-white');
+        }
+      });
+    }
+
+    function selectModalSauce(sauceId) {
+      selectedSauceId = sauceId;
+      document.querySelectorAll('.sauce-choice-btn').forEach(btn => {
+        if (btn.dataset.sauceId === sauceId) {
+          btn.classList.remove('bg-white', 'text-ink');
+          btn.classList.add('bg-volcano', 'text-white', 'shadow-comic-sm');
+        } else {
+          btn.classList.remove('bg-volcano', 'text-white', 'shadow-comic-sm');
+          btn.classList.add('bg-white', 'text-ink');
+        }
+      });
+    }
+
+    function closeSauceModal() {
+      const modal = document.getElementById('sauce-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalItem = null;
+    }
+
+    function confirmAddItem() {
+      if (!activeModalItem) return;
+      const chosenSize = activeModalItem.sizes[selectedSizeIndex];
+      const chosenSauce = activeModalItem.customizableSauce
+        ? SAUCES.find(s => s.id === selectedSauceId)
+        : null;
+
+      const key = `${activeModalItem.id}-${chosenSize.label}-${chosenSauce ? chosenSauce.id : 'none'}`;
+      addToCart({
+        key,
+        name: activeModalItem.name,
+        size: chosenSize.label,
+        sauce: chosenSauce ? chosenSauce.name : null,
+        qty: 1
+      });
+
+      const toastLabel = chosenSauce ? `${activeModalItem.name} (${chosenSauce.name})` : activeModalItem.name;
+      closeSauceModal();
+      showToast(`Added ${toastLabel} to Crunch Bag! 🔥`);
+    }
+
+    // 7. CRUNCH BAG MANAGEMENT (ZERO PRICES)
+    function addToCart(newItem) {
+      const existing = cart.find(c => c.key === newItem.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push(newItem);
+      }
+      renderCart();
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('bag-items-container');
+      const countBadge = document.getElementById('nav-bag-count');
+      const totalItemsEl = document.getElementById('bag-total-items');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      countBadge.textContent = totalQty;
+      totalItemsEl.textContent = `${totalQty} ${totalQty === 1 ? 'Item' : 'Items'}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-5xl mb-3">🍗</div>
+            <p class="font-comic font-bold text-2xl text-ink mb-1">Your Crunch Bag is Empty!</p>
+            <p class="text-sm font-medium text-ink/70 mb-5">
+              Build your dream Nah-Cup Popcorn Chikin, Crispy Tofu Bites, or Classic Wings lineup to unlock a Secret Launch Treat for Mapex #B1-01!
+            </p>
+            <button onclick="toggleBagDrawer(false); location.href='#menu';" class="comic-btn bg-popYellow text-ink font-comic font-bold px-5 py-2.5 rounded-xl cursor-pointer">
+              BROWSE MENU ⚡
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white border-3 border-ink rounded-2xl p-3.5 shadow-comic-sm flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-comic font-bold text-lg text-ink leading-tight truncate">${item.name}</div>
+            <div class="text-xs font-extrabold text-cobalt mt-0.5">${item.size}</div>
+            ${item.sauce ? `<span class="inline-block mt-1.5 bg-volcano text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md border border-ink">🔥 ${item.sauce}</span>` : ''}
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="updateQty(${idx}, -1)" class="w-8 h-8 rounded-lg bg-creamPaper border-2 border-ink font-black text-base hover:bg-popYellow cursor-pointer" aria-label="Decrease quantity">-</button>
+            <span class="font-extrabold text-sm w-5 text-center">${item.qty}</span>
+            <button onclick="updateQty(${idx}, 1)" class="w-8 h-8 rounded-lg bg-popYellow border-2 border-ink font-black text-base hover:bg-yellow-300 cursor-pointer" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBagDrawer(open) {
+      const overlay = document.getElementById('bag-overlay');
+      const drawer = document.getElementById('bag-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('hidden');
+    }
+
+    // 8. SOCIAL-SHARE LAUNCH COUPON REDEMPTION FLOW
+    const SOCIAL_LINKS = {
+      Instagram: 'https://www.instagram.com/nahnahchikin?utm_source=qr',
+      TikTok: 'https://www.tiktok.com/@nahnahchikin',
+      Facebook: 'https://www.facebook.com/share/1CNWqtpEaS/?mibextid=wwXIfr'
+    };
+
+    function buildShareMessage() {
+      const itemLines = cart.length > 0
+        ? cart.map(item => `• ${item.qty}x ${item.name} (${item.size})${item.sauce ? ` in ${item.sauce}` : ''}`).join('\n')
+        : '• Nah-Cup Popcorn Chikin (Roasted Garlic Soy)\n• Signature Mayo Rice';
+
+      return `🍗 CRUNCH ZONE ALERT! My NAH NAH CHIKIN (나나치킨) craving lineup for Mapex #B1-01:\n${itemLines}\n\nFAST. FRESH. CRISP. 🔥🇸🇬\nIG: ${SOCIAL_LINKS.Instagram}\nTikTok: ${SOCIAL_LINKS.TikTok}\nFB: ${SOCIAL_LINKS.Facebook}\n#NahNahChikin #CrunchZone #KoreanFriedChickenSG`;
+    }
+
+    function openRedeemFromOutlet() {
+      if (cart.length === 0) {
+        addToCart({
+          key: 'nah-cup-popcorn-chikin-Signature Cup-roasted-garlic-soy',
+          name: 'Nah-Cup Popcorn Chikin',
+          size: 'Signature Cup',
+          sauce: 'Roasted Garlic Soy',
+          qty: 1
+        });
+      }
+      openShareUnlockModal();
+    }
+
+    function openShareUnlockModal() {
+      if (cart.length === 0) return;
+
+      document.getElementById('share-step-view').classList.remove('hidden');
+      document.getElementById('unlocked-coupon-view').classList.add('hidden');
+
+      document.getElementById('share-craving-preview').innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-2 border-b border-ink/10 pb-1">
+          <span>${item.qty}x ${item.name} <span class="text-cobalt">(${item.size})</span></span>
+          ${item.sauce ? `<span class="text-volcano shrink-0">🔥 ${item.sauce}</span>` : ''}
+        </div>
+      `).join('');
+
+      toggleBagDrawer(false);
+      const ticketModal = document.getElementById('ticket-modal');
+      ticketModal.classList.remove('hidden');
+      ticketModal.classList.add('flex');
+    }
+
+    function triggerSocialShare(platform) {
+      const shareText = buildShareMessage();
+      copyTextToClipboard(shareText);
+      showToast(`Shoutout caption copied! Opening ${platform}... 🎟️`);
+      setTimeout(() => {
+        unlockLaunchCoupon(platform);
+      }, 500);
+    }
+
+    function copyShareCaption() {
+      copyTextToClipboard(buildShareMessage());
+      showToast('Shoutout caption & social links copied! 📋');
+    }
+
+    function unlockLaunchCoupon(platformName) {
+      const randomVipId = Math.floor(100 + Math.random() * 899);
+      document.getElementById('unlocked-platform-note').textContent = `Unlocked via ${platformName}`;
+      document.getElementById('ticket-number').textContent = `NNC-MAPEX-VIP-${randomVipId}`;
+
+      document.getElementById('share-step-view').classList.add('hidden');
+      document.getElementById('unlocked-coupon-view').classList.remove('hidden');
+    }
+
+    function copyVoucherCode() {
+      const code = document.getElementById('voucher-code-text').textContent;
+      copyTextToClipboard(code);
+      showToast(`Voucher code ${code} copied! 🎟️`);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function finishAndResetBag() {
+      cart = [];
+      renderCart();
+      closeTicketModal();
+      showToast('Secret coupon saved! Flash NAH-RADISH-VIP at Mapex #B1-01! 🔥');
+    }
+
+    function closeTicketModal() {
+      const ticketModal = document.getElementById('ticket-modal');
+      ticketModal.classList.add('hidden');
+      ticketModal.classList.remove('flex');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      renderSauces();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
